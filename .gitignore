@@ -1,0 +1,25 @@
+# Personal overrides — never commit
+*.local.json
+!claude/settings.local.example.json
+
+# Backups created by /team-bootstrap
+*.bak.*
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python artifacts (in case anyone adds tooling)
+__pycache__/
+*.pyc
+.venv/
+
+# Node noise (in case any skill grows a build step)
+node_modules/
+dist/
+
+# Inventory output from /project-wiki dry runs
+/tmp/project-wiki-inventory.json

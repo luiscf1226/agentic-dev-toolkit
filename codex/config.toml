@@ -1,0 +1,81 @@
+# claude-team-toolkit — Codex shared config
+# This is the team's canonical Codex config. The /team-bootstrap skill merges
+# this into ~/.codex/config.toml (preserving any user-specific [projects.*]
+# entries and personal additions). Anything user-specific (paths, project
+# trust entries) has been stripped — those are added back per-user at install.
+
+model = "gpt-5.5"
+model_reasoning_effort = "xhigh"
+
+# Local marketplaces (paths set per-user during /team-bootstrap)
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "__HOME__/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "__HOME__/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+# MCP servers (6) — all launched via `uvx` (uv tool runner)
+[mcp_servers.chromedevtools-chrome-devtools-mcp]
+args = ["chrome-devtools-mcp"]
+command = "uvx"
+
+[mcp_servers.github-github-mcp-server]
+args = ["github-mcp-server"]
+command = "uvx"
+
+[mcp_servers.hangwin-mcp-chrome]
+args = ["mcp-chrome"]
+command = "uvx"
+
+[mcp_servers.microsoft-playwright-mcp]
+args = ["playwright-mcp"]
+command = "uvx"
+
+[mcp_servers.modelcontextprotocol-servers-sequentialthinking]
+args = ["mcp-server-sequentialthinking"]
+command = "uvx"
+
+[mcp_servers.zilliztech-claude-context]
+args = ["claude-context"]
+command = "uvx"
+
+# Plugins (9 + 2 bundled = 11) — these flip an account-bound flag and must
+# also be installed manually via the Codex UI. See codex/PLUGINS.md for the
+# checklist. The entries below ensure the local flag is set after sign-in.
+[plugins."github@openai-curated"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."gmail@openai-curated"]
+enabled = true
+
+[plugins."superpowers@openai-curated"]
+enabled = true
+
+[plugins."build-web-apps@openai-curated"]
+enabled = true
+
+[plugins."expo@openai-curated"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[tui.model_availability_nux]
+"gpt-5.5" = 1

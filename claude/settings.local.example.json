@@ -1,0 +1,16 @@
+{
+  "_comment": "Copy this file to ~/.claude/settings.local.json. The team-bootstrap skill does this automatically when the target is missing. Personal allowlist additions go here, not in shared settings.json.",
+  "permissions": {
+    "allow": [
+      "Bash(npx skills *)",
+      "Bash(npm install *)",
+      "Bash(node --input-type=module)",
+      "Bash(npm test *)",
+      "Bash(npm run *)",
+      "Bash(gh auth *)",
+      "Bash(git push *)",
+      "Bash(gh api *)",
+      "WebFetch(domain:raw.githubusercontent.com)"
+    ]
+  }
+}

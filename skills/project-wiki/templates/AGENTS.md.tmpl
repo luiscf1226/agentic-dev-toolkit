@@ -1,0 +1,22 @@
+# AGENTS.md — Wiki maintenance contract (Codex / generic agents)
+
+This file is read by Codex and other AGENTS.md-aware agents when working in this project. It is **write-once**: `/project-wiki` will not overwrite it on re-runs. Edit freely.
+
+The content mirrors [CLAUDE.md](CLAUDE.md) — see that file for the full contract. The summary below is the operational version.
+
+## TL;DR for agents
+
+1. Read `wiki/index.md` first. It links every page.
+2. When answering questions about this project, search the wiki before searching the codebase.
+3. When updating the wiki:
+   - Cite source files with relative paths: `(see [src/foo.ts](../src/foo.ts))`.
+   - Append one entry to `log.md` per run: `## [YYYY-MM-DD] <action>`.
+   - Only touch regions between `<!-- AGENT-MANAGED:start -->` and `<!-- AGENT-MANAGED:end -->` markers.
+   - Never delete from `glossary.md` — merge-add only.
+   - Never overwrite `CLAUDE.md` or `AGENTS.md` (write-once).
+4. Mark uncertainty: `... (unverified).`
+5. Bullets > prose. Falsifiable claims only.
+
+## Why this pattern
+
+The wiki is a **persistent, compounding artifact** — not just RAG over raw sources. Knowledge accumulates here so future agents (and humans) don't re-derive it on every question. Synthesis lives in the wiki; raw sources stay immutable in the codebase.

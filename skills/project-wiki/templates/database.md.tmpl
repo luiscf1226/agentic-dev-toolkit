@@ -1,0 +1,35 @@
+# Database
+
+<!-- AGENT-MANAGED:start -->
+
+## Engine & tooling
+
+- Database: __DB_ENGINE__ (e.g. Postgres 15, SQLite, MongoDB)
+- ORM / query layer: __ORM__ (e.g. Prisma, SQLAlchemy, Active Record)
+- Migration tool: __MIGRATION_TOOL__ (see [__MIGRATIONS_DIR__](../__MIGRATIONS_DIR__))
+
+## Tables / collections
+
+### __TABLE_NAME__
+- Purpose: __ONE_SENTENCE__
+- Key fields:
+  - `id` — primary key
+  - `__FIELD__` — __TYPE__, __NOTE__
+- Relationships:
+  - belongs_to / has_many / refs __OTHER_TABLE__
+- Source: [__PATH__](../__PATH__)
+
+_(Repeat per table. Skip noise like sessions/cache tables unless meaningful.)_
+
+## Migration history
+
+Latest migrations (see [__MIGRATIONS_DIR__](../__MIGRATIONS_DIR__)):
+- __FILENAME__ — __ONE_LINE_PURPOSE__
+
+## Notes & gotchas
+
+- __E.g. "users.email has a unique partial index for soft-deleted rows."__ (unverified)
+
+<!-- AGENT-MANAGED:end -->
+
+## Notes (human-edited)

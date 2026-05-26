@@ -1,0 +1,36 @@
+# Deployment
+
+<!-- AGENT-MANAGED:start -->
+
+## Runtime
+
+- Container: __DOCKERFILE_SUMMARY__ (see [__DOCKERFILE__](../__DOCKERFILE__))
+- Base image: __BASE_IMAGE__
+- Exposed port: __PORT__
+- Entrypoint: `__ENTRYPOINT__`
+
+## CI / CD
+
+Workflows in [.github/workflows/](../.github/workflows/):
+
+- __WORKFLOW_FILE__ — __TRIGGER__ → __WHAT_IT_DOES__
+
+## Deploy targets
+
+- __TARGET__ (e.g. Vercel, Fly.io, AWS ECS) — config: [__CONFIG__](../__CONFIG__)
+
+## Environments
+
+| Env | URL | Branch | Notes |
+|-----|-----|--------|-------|
+| dev | __URL__ | __BRANCH__ | __NOTE__ |
+| staging | __URL__ | __BRANCH__ | __NOTE__ |
+| prod | __URL__ | __BRANCH__ | __NOTE__ |
+
+## Rollback
+
+__HOW_TO_ROLL_BACK__
+
+<!-- AGENT-MANAGED:end -->
+
+## Notes (human-edited)

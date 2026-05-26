@@ -1,0 +1,55 @@
+# CLAUDE.md — Wiki maintenance contract
+
+This file is read by Claude Code when working in this project. It is **write-once**: `/project-wiki` will not overwrite it on re-runs. Edit freely; delete it if you want a fresh copy.
+
+## Purpose of the wiki
+
+The `wiki/` directory is a persistent, compounding knowledge base for this project — the LLM Wiki pattern. Goals:
+
+1. Any agent (Claude Code, Codex, etc.) can ground itself in seconds by reading `wiki/index.md`.
+2. Knowledge **accumulates** rather than getting re-derived per query.
+3. Synthesis (cross-references, contradictions, evolving themes) lives in the wiki, not in scattered chat history.
+
+## Layer model
+
+- **Raw sources** — actual code in `src/`, migrations, configs, etc. _Read-only for the wiki._ The wiki cites these but never modifies them.
+- **Wiki** (this directory) — markdown pages summarizing and cross-referencing the raw sources. Agent-owned.
+- **Schema** (this file + `AGENTS.md`) — the rules below.
+
+## Page conventions
+
+| Page | What it contains | Re-run behavior |
+|------|------------------|-----------------|
+| `index.md` | Catalog of all pages | Regenerated from scratch every run |
+| `log.md` | Chronological events | **Append-only** — never rewrite |
+| `glossary.md` | Domain terms | **Merge-add only** — never delete terms |
+| `overview.md`, `architecture.md`, `database.md`, `api.md`, `config.md`, `deployment.md` | Content pages | Update only inside `<!-- AGENT-MANAGED -->` markers |
+| `CLAUDE.md`, `AGENTS.md` | Contracts (this file) | **Write-once** — skip if present |
+
+## Update rules
+
+1. **Cite every non-trivial claim**: end the bullet with `(see [src/foo.ts](../src/foo.ts))`. Use relative paths from `wiki/` to project root.
+2. **Append to `log.md`**: one entry per run. Format `## [YYYY-MM-DD] <action>`.
+3. **Mark uncertainty**: `... (unverified — based on naming, not confirmed by reading).`
+4. **Preserve human edits**: anything outside `<!-- AGENT-MANAGED:start -->` / `<!-- AGENT-MANAGED:end -->` markers is human-owned. Leave it alone.
+5. **No marketing prose.** Bullets, falsifiable claims, links to source.
+
+## When to re-run `/project-wiki`
+
+- After a significant refactor (modules moved, modules renamed).
+- After adding a new feature surface (new API, new table).
+- When onboarding someone new — refresh first, share the wiki.
+- When the wiki feels stale (run the lint step in `/project-wiki` to surface gaps).
+
+## When to NOT re-run
+
+- After tiny tweaks (one-line bug fixes). Wait for accumulated change.
+- When you're mid-debug and want to record a finding — write it directly into the page's human-edited section instead.
+
+## Style
+
+- Bullets > prose.
+- Link to source files.
+- Falsifiable claims only.
+- One claim per bullet.
+- Mark uncertainty.
