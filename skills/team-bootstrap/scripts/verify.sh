@@ -6,6 +6,8 @@ set -u
 REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 CLAUDE_DIR="$HOME/.claude"
 AGENTS_SKILLS_DIR="$HOME/.agents/skills"
+CLAUDE_AGENTS_DIR="$HOME/.claude/agents"
+CLAUDE_RULES_DIR="$HOME/.claude/rules"
 CODEX_DIR="$HOME/.codex"
 
 PASS=0
@@ -33,8 +35,36 @@ for skill_dir in "$REPO_ROOT/skills"/*/; do
   fi
 done
 
-echo "== Hooks (8 expected) =="
-for hook_file in "$REPO_ROOT/claude/hooks"/*.sh; do
+echo "== Agents (5 expected) =="
+if [[ -d "$REPO_ROOT/agents" ]]; then
+  for agent_file in "$REPO_ROOT/agents"/*.md; do
+    [[ "$(basename "$agent_file")" == "README.md" ]] && continue
+    name="$(basename "$agent_file")"
+    dst="$CLAUDE_AGENTS_DIR/$name"
+    if [[ -L "$dst" && "$(readlink "$dst")" == "$agent_file" ]]; then
+      ok "agent:$name"
+    else
+      fail "agent:$name (expected symlink → $agent_file)"
+    fi
+  done
+fi
+
+echo "== Rules (6 expected) =="
+if [[ -d "$REPO_ROOT/rules" ]]; then
+  for rule_file in "$REPO_ROOT/rules"/*.md; do
+    [[ "$(basename "$rule_file")" == "README.md" ]] && continue
+    name="$(basename "$rule_file")"
+    dst="$CLAUDE_RULES_DIR/$name"
+    if [[ -f "$dst" ]]; then
+      ok "rule:$name"
+    else
+      fail "rule:$name (missing at $dst)"
+    fi
+  done
+fi
+
+echo "== Hooks (10 expected) =="
+for hook_file in "$REPO_ROOT/hooks"/*.sh; do
   name="$(basename "$hook_file")"
   dst="$CLAUDE_DIR/hooks/$name"
   if [[ -L "$dst" && "$(readlink "$dst")" == "$hook_file" ]]; then

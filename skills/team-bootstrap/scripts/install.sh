@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# install.sh — idempotent installer. Symlinks skills + hooks; jq-merges
-# settings.json; tomlkit-merges Codex config.toml.
+# install.sh — idempotent installer. Symlinks skills + hooks + agents; copies
+# rules; jq-merges settings.json; tomlkit-merges Codex config.toml.
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-if [[ ! -d "$REPO_ROOT/claude/hooks" || ! -d "$REPO_ROOT/skills" ]]; then
+if [[ ! -d "$REPO_ROOT/hooks" || ! -d "$REPO_ROOT/skills" ]]; then
   echo "ERROR: $REPO_ROOT does not look like claude-team-toolkit." >&2
   exit 1
 fi
@@ -19,9 +19,11 @@ esac
 
 CLAUDE_DIR="$HOME/.claude"
 AGENTS_SKILLS_DIR="$HOME/.agents/skills"
+CLAUDE_AGENTS_DIR="$HOME/.claude/agents"
+CLAUDE_RULES_DIR="$HOME/.claude/rules"
 CODEX_DIR="$HOME/.codex"
 
-mkdir -p "$CLAUDE_DIR/hooks" "$AGENTS_SKILLS_DIR" "$CODEX_DIR"
+mkdir -p "$CLAUDE_DIR/hooks" "$AGENTS_SKILLS_DIR" "$CLAUDE_AGENTS_DIR" "$CLAUDE_RULES_DIR" "$CODEX_DIR"
 
 need_tool() {
   if ! command -v "$1" >/dev/null 2>&1; then
@@ -59,9 +61,9 @@ for skill_dir in "$REPO_ROOT/skills"/*/; do
   echo "  link $name -> $src"
 done
 
-# ---------- 2. Symlink 8 hooks ----------
+# ---------- 2. Symlink hooks ----------
 echo "==> Hooks"
-for hook_file in "$REPO_ROOT/claude/hooks"/*.sh; do
+for hook_file in "$REPO_ROOT/hooks"/*.sh; do
   name="$(basename "$hook_file")"
   src="$hook_file"
   dst="$CLAUDE_DIR/hooks/$name"
@@ -80,11 +82,58 @@ for hook_file in "$REPO_ROOT/claude/hooks"/*.sh; do
   echo "  link $name -> $src"
 done
 
-# ---------- 3. Merge settings.json ----------
+# ---------- 3. Symlink agents ----------
+echo "==> Agents"
+if [[ -d "$REPO_ROOT/agents" ]]; then
+  for agent_file in "$REPO_ROOT/agents"/*.md; do
+    [[ "$(basename "$agent_file")" == "README.md" ]] && continue
+    name="$(basename "$agent_file")"
+    src="$agent_file"
+    dst="$CLAUDE_AGENTS_DIR/$name"
+
+    if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
+      echo "  ok   $name (already symlinked)"
+      continue
+    fi
+    if [[ -e "$dst" || -L "$dst" ]]; then
+      backup "$dst" || true
+      rm -f "$dst"
+    fi
+    ln -s "$src" "$dst"
+    echo "  link $name -> $src"
+  done
+else
+  echo "  skip (no agents/ dir)"
+fi
+
+# ---------- 4. Copy rules ----------
+echo "==> Rules"
+if [[ -d "$REPO_ROOT/rules" ]]; then
+  for rule_file in "$REPO_ROOT/rules"/*.md; do
+    [[ "$(basename "$rule_file")" == "README.md" ]] && continue
+    name="$(basename "$rule_file")"
+    src="$rule_file"
+    dst="$CLAUDE_RULES_DIR/$name"
+
+    if [[ -f "$dst" ]] && diff -q "$src" "$dst" >/dev/null 2>&1; then
+      echo "  ok   $name (identical)"
+      continue
+    fi
+    if [[ -e "$dst" ]]; then
+      backup "$dst" || true
+    fi
+    cp "$src" "$dst"
+    echo "  copy $name"
+  done
+else
+  echo "  skip (no rules/ dir)"
+fi
+
+# ---------- 5. Merge settings.json ----------
 echo "==> claude/settings.json"
 SRC_SETTINGS="$(mktemp)"
 trap 'rm -f "$SRC_SETTINGS"' EXIT
-sed "s|__HOME__|$HOME|g" "$REPO_ROOT/claude/settings.json" > "$SRC_SETTINGS"
+sed "s|__HOME__|$HOME|g" "$REPO_ROOT/settings.json" > "$SRC_SETTINGS"
 
 if [[ ! -f "$CLAUDE_DIR/settings.json" ]]; then
   cp "$SRC_SETTINGS" "$CLAUDE_DIR/settings.json"
@@ -125,16 +174,16 @@ else
   rm -f "$merged"
 fi
 
-# ---------- 4. settings.local.json — copy only if missing ----------
+# ---------- 6. settings.local.json — copy only if missing ----------
 if [[ ! -f "$CLAUDE_DIR/settings.local.json" ]]; then
   # Strip the _comment key when copying.
-  jq 'del(._comment)' "$REPO_ROOT/claude/settings.local.example.json" > "$CLAUDE_DIR/settings.local.json"
+  jq 'del(._comment)' "$REPO_ROOT/settings.local.json.example" > "$CLAUDE_DIR/settings.local.json"
   echo "==> claude/settings.local.json created (from example)"
 else
   echo "==> claude/settings.local.json already exists — leaving untouched"
 fi
 
-# ---------- 5. Merge Codex config.toml ----------
+# ---------- 7. Merge Codex config.toml ----------
 echo "==> codex/config.toml"
 SRC_CODEX="$(mktemp)"
 sed "s|__HOME__|$HOME|g" "$REPO_ROOT/codex/config.toml" > "$SRC_CODEX"

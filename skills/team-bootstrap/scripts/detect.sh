@@ -8,9 +8,9 @@ set -u
 REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 
 # Refuse if not in the expected repo
-if [[ ! -d "$REPO_ROOT/claude/hooks" || ! -d "$REPO_ROOT/skills" ]]; then
+if [[ ! -d "$REPO_ROOT/hooks" || ! -d "$REPO_ROOT/skills" ]]; then
   echo "ERROR: $REPO_ROOT does not look like claude-team-toolkit." >&2
-  echo "Expected directories: claude/hooks/, skills/" >&2
+  echo "Expected directories: hooks/, skills/" >&2
   exit 1
 fi
 
@@ -30,6 +30,8 @@ esac
 
 CLAUDE_DIR="$HOME/.claude"
 AGENTS_SKILLS_DIR="$HOME/.agents/skills"
+CLAUDE_AGENTS_DIR="$HOME/.claude/agents"
+CLAUDE_RULES_DIR="$HOME/.claude/rules"
 CODEX_DIR="$HOME/.codex"
 
 printf '%-40s %-20s %s\n' 'ARTIFACT' 'STATE' 'TARGET'
@@ -59,8 +61,35 @@ for skill_dir in "$REPO_ROOT/skills"/*/; do
   printf '%-40s %-20s %s\n' "skill:$name" "$state" "$AGENTS_SKILLS_DIR/$name"
 done
 
-# Hooks (8)
-for hook_file in "$REPO_ROOT/claude/hooks"/*.sh; do
+# Agents (5)
+if [[ -d "$REPO_ROOT/agents" ]]; then
+  for agent_file in "$REPO_ROOT/agents"/*.md; do
+    [[ "$(basename "$agent_file")" == "README.md" ]] && continue
+    name="$(basename "$agent_file")"
+    state="$(classify_symlink "$CLAUDE_AGENTS_DIR/$name" "$agent_file")"
+    printf '%-40s %-20s %s\n' "agent:$name" "$state" "$CLAUDE_AGENTS_DIR/$name"
+  done
+fi
+
+# Rules (6)
+if [[ -d "$REPO_ROOT/rules" ]]; then
+  for rule_file in "$REPO_ROOT/rules"/*.md; do
+    [[ "$(basename "$rule_file")" == "README.md" ]] && continue
+    name="$(basename "$rule_file")"
+    dst="$CLAUDE_RULES_DIR/$name"
+    if [[ ! -e "$dst" ]]; then
+      state="missing"
+    elif diff -q "$rule_file" "$dst" >/dev/null 2>&1; then
+      state="identical"
+    else
+      state="divergent"
+    fi
+    printf '%-40s %-20s %s\n' "rule:$name" "$state" "$CLAUDE_RULES_DIR/$name"
+  done
+fi
+
+# Hooks (10)
+for hook_file in "$REPO_ROOT/hooks"/*.sh; do
   name="$(basename "$hook_file")"
   state="$(classify_symlink "$CLAUDE_DIR/hooks/$name" "$hook_file")"
   printf '%-40s %-20s %s\n' "hook:$name" "$state" "$CLAUDE_DIR/hooks/$name"
@@ -68,16 +97,16 @@ done
 
 # settings.json — never symlinked, only merged
 if [[ -f "$CLAUDE_DIR/settings.json" ]]; then
-  # Crude check: does it contain all 8 hook filenames?
+  # Crude check: does it contain all core hook filenames?
   missing=0
-  for h in notify block-dangerous-commands scan-secrets protect-files format-on-save auto-test context-recovery session-start; do
+  for h in notify block-dangerous-commands scan-secrets protect-files warn-large-files format-on-save auto-test context-recovery session-start; do
     grep -q "$h" "$CLAUDE_DIR/settings.json" || missing=$((missing + 1))
   done
   if [[ $missing -eq 0 ]]; then state="merged-ok"; else state="needs-merge"; fi
 else
   state="missing"
 fi
-printf '%-40s %-20s %s\n' "claude/settings.json" "$state" "$CLAUDE_DIR/settings.json"
+printf '%-40s %-20s %s\n' "settings.json" "$state" "$CLAUDE_DIR/settings.json"
 
 # settings.local.json — copy only if missing
 if [[ -f "$CLAUDE_DIR/settings.local.json" ]]; then
@@ -85,7 +114,7 @@ if [[ -f "$CLAUDE_DIR/settings.local.json" ]]; then
 else
   state="missing-copy-example"
 fi
-printf '%-40s %-20s %s\n' "claude/settings.local.json" "$state" "$CLAUDE_DIR/settings.local.json"
+printf '%-40s %-20s %s\n' "settings.local.json" "$state" "$CLAUDE_DIR/settings.local.json"
 
 # Codex config.toml
 if [[ -f "$CODEX_DIR/config.toml" ]]; then

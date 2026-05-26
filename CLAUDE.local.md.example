@@ -1,0 +1,25 @@
+# Local Overrides (gitignored)
+
+Copy this to `CLAUDE.local.md` in your project root. It is gitignored and lets
+you add personal context on top of the shared `CLAUDE.md` without committing it.
+
+Good things to put here:
+- Local dev environment quirks ("my DB runs on port 5433")
+- Personal shortcuts or preferences
+- Notes about your local branch / in-progress work
+- TODO reminders for yourself
+
+Example:
+
+```
+## Local setup
+
+- DB: `postgresql://localhost:5433/myapp_dev`
+- Redis: `redis://localhost:6380`
+- Stripe webhook: `stripe listen --forward-to localhost:3000/webhooks/stripe`
+
+## Current work
+
+Working on the payment refactor — the `billing/` module is in flux, don't
+assume its public API is stable.
+```
