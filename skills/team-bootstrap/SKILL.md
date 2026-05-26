@@ -43,10 +43,10 @@ bash skills/team-bootstrap/scripts/install.sh
 ```
 
 This script:
-- Symlinks `~/.agents/skills/<name>` → `<repo>/skills/<name>` for all 16 skills.
-- Symlinks `~/.claude/hooks/<name>.sh` → `<repo>/claude/hooks/<name>.sh`.
-- jq-merges `<repo>/claude/settings.json` (with `__HOME__` substituted) into `~/.claude/settings.json`. Teammate's values win on conflict.
-- Copies `<repo>/claude/settings.local.example.json` → `~/.claude/settings.local.json` only if target missing.
+- Symlinks `~/.agents/skills/<name>` → `<repo>/skills/<name>` for all team skills.
+- Symlinks `~/.claude/hooks/<name>.sh` → `<repo>/hooks/<name>.sh` for all hooks.
+- jq-merges `<repo>/settings.json` (with `__HOME__` substituted) into `~/.claude/settings.json`. Teammate's values win on conflict.
+- Copies `<repo>/settings.local.json.example` → `~/.claude/settings.local.json` only if target missing.
 - Merges `<repo>/codex/config.toml` into `~/.codex/config.toml` via Python+tomlkit (preserves comments and user `[projects.*]` entries). Falls back to copy-with-backup if `tomlkit` unavailable.
 
 If any step errors, **stop** and surface the failure to the user — do not attempt to "fix" by retrying.

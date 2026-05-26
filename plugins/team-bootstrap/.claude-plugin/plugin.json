@@ -1,0 +1,6 @@
+{
+  "name": "team-bootstrap",
+  "description": "Install the team's Claude Code + Codex configuration into the current user's ~/.claude/ and ~/.codex",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

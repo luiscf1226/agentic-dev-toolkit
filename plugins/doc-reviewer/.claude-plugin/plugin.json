@@ -1,0 +1,6 @@
+{
+  "name": "doc-reviewer",
+  "description": "Reviews documentation changes for accuracy, completeness, and clarity. Cross-references docs against actual source code to catch stale claims, missing params, and misleading examples. Use during PR review or after refactoring.",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

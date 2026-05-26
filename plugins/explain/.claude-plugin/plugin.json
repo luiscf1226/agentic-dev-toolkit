@@ -1,0 +1,6 @@
+{
+  "name": "explain",
+  "description": "Explain code, a concept, or a system. Default is a one-sentence summary plus a mental model (fast, l",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

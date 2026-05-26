@@ -1,0 +1,6 @@
+{
+  "name": "tdd",
+  "description": "Build a feature using strict Test-Driven Development — write a failing test first, then minimum co",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ship",
+  "description": "Scan changes, commit, push, and create a PR. With confirmation at each step",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "debug-fix",
+  "description": "Find and fix a bug. Default mode is careful — reproduce, investigate, write a regression test, fix",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "test-writer",
+  "description": "Write comprehensive tests for new or changed code. Analyzes the git diff to find what changed, maps ",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

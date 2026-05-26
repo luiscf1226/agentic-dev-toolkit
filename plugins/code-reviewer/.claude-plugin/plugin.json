@@ -1,0 +1,6 @@
+{
+  "name": "code-reviewer",
+  "description": "Reviews code for correctness, logic bugs, naming, and complexity. Use for diff review, PR review, or post-change verification. Reports findings with file:line citations. Only flags issues with ≥80% confidence.",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

@@ -1,62 +1,49 @@
 # Project Instructions
 
-> This is a template. Copy it to your project root and customize it.
-> Delete every `> NOTE:` block when you're done.
-> Target: under 25 non-blank lines after customization. Hard cap: 50.
-> Code style lives in `rules/`; don't duplicate it here.
-> Run `/project-wiki` to auto-generate deeper docs into `wiki/`.
+> REPLACE: Customize this file for your project. Delete sections that don't apply. Every line costs tokens. Code style lives in `rules/`; don't duplicate here. Run `/setupdotclaude` to auto-customize, or edit manually and delete all `> REPLACE:` blocks when done. Target: under 25 non-blank lines after customization. Hard cap: 50.
 
 ## Commands
 
 ```bash
 # Build
-npm run build        # or: cargo build | go build ./... | make build | python -m build
+npm run build            # or: cargo build, go build ./..., make build
 
 # Test
-npm test             # full suite
-npm test -- <file>   # single file
+npm test                 # run full suite
+npm test -- path/to/file # run single test file
 
-# Lint & format
-npm run lint         # check
-npm run lint:fix     # auto-fix
-npm run typecheck    # types only
+# Lint & Format
+npm run lint             # check style
+npm run lint:fix         # auto-fix style
+npm run typecheck        # type checking
 
 # Dev
-npm run dev          # start dev server
+npm run dev              # start dev server
 ```
-
-> NOTE: Replace the commands above with your project's actual commands.
-> Delete any that don't apply. Keep only what Claude will actually need to run.
 
 ## Architecture
 
-> NOTE: Describe non-obvious architectural decisions only. Don't list files;
-> Claude can explore. Two to five bullets is the right length.
+> REPLACE: Describe non-obvious architectural decisions. Don't list files; Claude can explore.
 
-- `src/` — application source
-- `src/api/` — REST endpoints (versioned: `/v1/`)
-- `src/services/` — business logic (no direct DB access from controllers)
-- `src/models/` — data models and types
+- `src/`. Application source.
+- `src/api/`. REST endpoints (versioned: `/v1/`).
+- `src/services/`. Business logic (no direct DB access from controllers).
+- `src/models/`. Data models and types.
 
 ## Key Decisions
 
-> NOTE: Record WHY non-obvious choices were made. This is the most valuable
-> section. Example: "Auth tokens in httpOnly cookies because XSS risk."
-> Delete this block if empty.
+> REPLACE: Record WHY non-obvious choices were made. This is the most valuable section. Examples: "Auth tokens in httpOnly cookies because XSS risk", "Billing is a separate module for audit independence".
 
 ## Domain Knowledge
 
-> NOTE: Terms, abbreviations, or concepts not obvious from the code.
-> Example: "SKU = Stock Keeping Unit, the unique product ID from our warehouse."
-> Delete this block if empty.
+> REPLACE: Terms, abbreviations, or concepts that aren't obvious from the code. Example: "SKU" = Stock Keeping Unit, the unique product identifier from our warehouse system.
 
 ## Workflow
 
-- Run typecheck after a series of changes before committing
-- Prefer fixing root causes over adding workarounds
-- When unsure about approach, use plan mode before coding
+- Run typecheck after making a series of code changes
+- Prefer fixing the root cause over adding workarounds
+- When unsure about approach, use plan mode (`Shift+Tab`) before coding
 
 ## Don'ts
 
-- Don't modify generated files (`*.gen.ts`, `*.generated.*`, `dist/`)
-- Don't commit secrets or tokens — use shell env variables
+- Don't modify generated files (`*.gen.ts`, `*.generated.*`)

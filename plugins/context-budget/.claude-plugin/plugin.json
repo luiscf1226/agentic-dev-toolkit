@@ -1,0 +1,6 @@
+{
+  "name": "context-budget",
+  "description": "Estimate per-turn token cost of this project's `.claude/` configuration and `CLAUDE.md`. Reports alw",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

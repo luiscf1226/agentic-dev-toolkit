@@ -1,0 +1,6 @@
+{
+  "name": "frontend-designer",
+  "description": "Creates distinctive, production-grade frontend UI and components. Think like a designer, execute like an engineer. Use when building web UIs, landing pages, dashboards, or reviewing visual components for design quality. Avoids generic AI aesthetics — aims for polished, intentional work.",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

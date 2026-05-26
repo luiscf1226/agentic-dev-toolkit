@@ -1,0 +1,6 @@
+{
+  "name": "performance-reviewer",
+  "description": "Reviews code changes for performance regressions — memory leaks, slow queries, unnecessary computation, N+1 queries, bundle size, and runtime bottlenecks. Use proactively after changes to hot paths, data processing, or API endpoints.",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

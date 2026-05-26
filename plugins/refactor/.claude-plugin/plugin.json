@@ -1,0 +1,6 @@
+{
+  "name": "refactor",
+  "description": "Safely refactor code using tests as a safety net. Reads current code and tests, plans the transforma",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

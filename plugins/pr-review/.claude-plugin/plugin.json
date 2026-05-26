@@ -1,0 +1,6 @@
+{
+  "name": "pr-review",
+  "description": "Review a pull request or staged changes by dispatching specialist sub-agents in parallel — code qu",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}

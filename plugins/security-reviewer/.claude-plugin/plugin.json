@@ -1,0 +1,6 @@
+{
+  "name": "security-reviewer",
+  "description": "Reviews code changes for security vulnerabilities — injection, auth/authz flaws, secrets exposure, insecure deserialization, and OWASP Top 10. Use before merging PRs that touch auth, APIs, user input, or data handling. When in doubt, flag with a note.",
+  "author": { "name": "claude-team-toolkit" },
+  "license": "MIT"
+}
