@@ -1,21 +1,58 @@
 # agentic-dev-toolkit
 
-> Formerly `claude-team-toolkit`. Shared Claude Code + Codex configuration for the team — skills, agents, rules, hooks, and settings in one repo. One `git clone` + `/team-bootstrap` and you're fully set up.
+Shared Claude Code configuration for the team — skills, agents, rules, hooks, and settings in one repo. Clone it once, run `/team-bootstrap`, and every teammate gets identical tooling instantly.
+
+---
+
+## Setup
+
+**Prerequisites:** macOS or Linux (WSL works on Windows). `jq`, `python3`, and `pip3 install tomlkit` must be installed.
+
+```bash
+# 1. Clone the repo
+git clone git@github.com:luiscf1226/agentic-dev-toolkit.git ~/Desktop/agentic-dev-toolkit
+cd ~/Desktop/agentic-dev-toolkit
+
+# 2. Check that all dependencies are present
+bash scripts/check-deps.sh
+
+# 3. Open Claude Code from inside the repo and run the installer skill
+claude
+> /team-bootstrap
+```
+
+The `/team-bootstrap` skill will:
+1. Show you a plan table of what will be installed and where
+2. Ask you to confirm before touching anything
+3. Symlink skills, agents, and hooks into `~/.claude/` + `~/.agents/`
+4. Deep-merge `settings.json` into `~/.claude/settings.json` (your existing values are preserved)
+5. Run a verification pass and print a green/red summary
+
+**Re-running is safe.** `/team-bootstrap` is fully idempotent — after `git pull` run it again to pick up new skills or hooks.
+
+> **New teammate?** Read [ONBOARDING.md](ONBOARDING.md) for the full walkthrough including Codex plugin setup.
+
+---
 
 ## What's inside
 
-### Skills (22)
+### Skills (25)
+
+Installed to `~/.agents/skills/`. Invoke with `/skill-name` in any Claude Code session.
 
 | Skill | What it does |
 |-------|-------------|
-| `/team-bootstrap` | Installs this repo into `~/.claude/` + `~/.codex/` — symlinks skills/agents/hooks, merges settings |
-| `/project-wiki` | Generates an 11-page `wiki/` knowledge base for any project (LLM Wiki pattern) |
-| `/debug-fix` | Find and fix a bug; add `--fast` for emergency hotfix mode with a branch + PR |
-| `/explain` | One-sentence + mental model; add `verbose` for ASCII diagram and modification guide |
-| `/pr-review` | Parallel specialist review (code, security, perf, docs agents) → unified report |
+| `/team-bootstrap` | Installs this toolkit globally — symlinks, merges settings, verifies |
+| `/setupdotclaude` | Bootstraps `.claude/` in any project, then tunes it to the project's stack |
+| `/ship` | Commit → push → PR with confirmation at every step; blocks secrets and force-push |
+| `/context-budget` | Reports per-turn token cost of your `.claude/` config; flags files over budget |
+| `/debug-fix` | Find and fix a bug; add `--fast` for emergency hotfix mode |
+| `/explain` | One-sentence + mental model; add `verbose` for diagram and modification guide |
+| `/pr-review` | Parallel specialist review (code, security, perf, docs) → unified report |
 | `/refactor` | Safe refactoring gated by tests; step-by-step with green-at-every-step discipline |
 | `/tdd` | Red → Green → Refactor loop; strict test-first |
 | `/test-writer` | Write comprehensive tests for changed code; maps all code paths |
+| `/project-wiki` | Generates an 11-page `wiki/` knowledge base for any project |
 | `/ai-image-generation` | 50+ AI image models (FLUX, Gemini, Grok) |
 | `/audit-website` | SEO/security/perf audit via squirrelscan (230+ rules) |
 | `/firecrawl` | Web search, scrape, and interact |
@@ -33,7 +70,7 @@
 
 ### Agents (5)
 
-Spawned in parallel by `/pr-review` or by the main agent via `Task`. Installed to `~/.claude/agents/`.
+Installed to `~/.claude/agents/`. Spawned in parallel by `/pr-review` or by the main agent via `Task`.
 
 | Agent | Purpose |
 |-------|---------|
@@ -43,26 +80,27 @@ Spawned in parallel by `/pr-review` or by the main agent via `Task`. Installed t
 | `doc-reviewer` | Accuracy of docs vs. actual code |
 | `frontend-designer` | Production UI, design tokens, accessibility |
 
-### Hooks (10)
+### Hooks (11)
 
-Installed as symlinks in `~/.claude/hooks/`.
+Installed as symlinks to `~/.claude/hooks/`. Run automatically at Claude Code lifecycle events.
 
 | Hook | Event | What it does |
 |------|-------|-------------|
-| `notify.sh` | Notification | macOS toast when Claude needs attention |
-| `block-dangerous-commands.sh` | PreToolUse/Bash | Blocks `rm -rf /`, `mkfs`, `dd` |
-| `check-branch.sh` | PreToolUse/Bash | Warns before pushing to main/master |
-| `scan-secrets.sh` | PreToolUse/Write\|Edit | Warns if content looks like a secret |
-| `protect-files.sh` | PreToolUse/Write\|Edit | Blocks writes to build dirs + binaries |
-| `format-on-save.sh` | PostToolUse/Edit\|Write | Auto-formats with prettier/black/gofmt |
-| `auto-test.sh` | PostToolUse/Edit\|Write | Runs matching test file after every edit |
-| `warn-file-size.sh` | PostToolUse/Edit\|Write | Warns when file grows > 300 lines |
-| `session-start.sh` | SessionStart | Injects git context at session start |
-| `context-recovery.sh` | SessionStart/compact | Re-injects rules after compaction |
+| `protect-files.sh` | PreToolUse/Write\|Edit | Blocks edits to `.env`, keys, lock files, generated code; self-protects hooks |
+| `warn-large-files.sh` | PreToolUse/Write\|Edit | Blocks writes to `node_modules/`, `dist/`, binary files |
+| `scan-secrets.sh` | PreToolUse/Write\|Edit | Warns if content looks like a secret before writing |
+| `block-dangerous-commands.sh` | PreToolUse/Bash | Blocks `rm -rf /`, force-push to main, DROP TABLE without WHERE, chmod 777 |
+| `check-branch.sh` | PreToolUse/Bash | Warns before destructive git ops on protected branches |
+| `format-on-save.sh` | PostToolUse/Edit\|Write | Auto-formats with Prettier, Black, Ruff, gofmt, rustfmt |
+| `auto-test.sh` | PostToolUse/Edit\|Write | Runs matching test file after every source edit |
+| `warn-file-size.sh` | PostToolUse/Edit\|Write | Warns when a file grows beyond 300 lines |
+| `session-start.sh` | SessionStart | Injects current branch + dirty status into every session |
+| `context-recovery.sh` | SessionStart/compact | Re-injects context after Claude compacts the conversation |
+| `notify.sh` | Notification | macOS/Linux system notification when Claude needs attention |
 
 ### Rules (6)
 
-Always-on or path-scoped constraints. Installed to `~/.claude/rules/`.
+Installed to `~/.claude/rules/`. Always-on or path-scoped constraints that load automatically.
 
 | Rule | Scope | Purpose |
 |------|-------|---------|
@@ -73,88 +111,52 @@ Always-on or path-scoped constraints. Installed to `~/.claude/rules/`.
 | `database.md` | `**/migrations/**` | Safe migration patterns |
 | `frontend.md` | `**/*.tsx`, `**/components/**` | Tokens, a11y, performance |
 
-### Settings & config
+---
 
-- **`claude/settings.json`** — wires all 10 hooks with `__HOME__` placeholders (substituted at install)
-- **`claude/settings.local.example.json`** — permissions allowlist template
-- **`codex/config.toml`** — 6 MCP servers + 11 plugin flags
-- **`codex/PLUGINS.md`** — manual checklist for enabling Codex plugins in the UI
+## What gets installed where
 
-## Quickstart
+| Repo path | Installed to | Strategy |
+|-----------|--------------|----------|
+| `skills/*` | `~/.agents/skills/<name>` | symlink — `git pull` propagates instantly |
+| `agents/*.md` | `~/.claude/agents/<name>.md` | symlink |
+| `hooks/*.sh` | `~/.claude/hooks/<name>.sh` | symlink |
+| `rules/*.md` | `~/.claude/rules/<name>.md` | copy (rules are static) |
+| `settings.json` | `~/.claude/settings.json` | `jq` deep-merge; your values win on conflict |
+| `settings.local.json.example` | `~/.claude/settings.local.json` | copy only if missing |
+| `codex/config.toml` | `~/.codex/config.toml` | `tomlkit` deep-merge; preserves your `[projects.*]` |
 
-```bash
-# 1. clone
-git clone <repo-url> ~/Desktop/claude-team-toolkit
-cd ~/Desktop/claude-team-toolkit
-
-# 2. install
-claude
-> /team-bootstrap
-# Skill shows a plan, asks to confirm, then symlinks + merges everything.
-# Backups of any divergent files land next to the originals as <file>.bak.<timestamp>.
-
-# 3. manual: enable Codex plugins
-# Open Codex, then for each entry in codex/PLUGINS.md toggle it on.
-
-# 4. (optional) document a project
-cd ~/some-other-project
-claude
-> /project-wiki
-# Generates wiki/ with 11 markdown pages, every claim linked to source.
-```
-
-## Requirements
-
-- macOS or Linux. Native Windows is not supported (WSL works).
-- `jq`, `python3`, and Python `tomlkit` (`pip3 install tomlkit`).
-- `claude` and `codex` CLIs on `PATH` (the toolkit itself doesn't install them).
-- `uvx` (from [uv](https://github.com/astral-sh/uv)) for the Codex MCP servers.
+---
 
 ## Layout
 
 ```
 agentic-dev-toolkit/
-├── CLAUDE.md                    # project CLAUDE.md template (copy to your project)
-├── CLAUDE.local.md.example      # local override template (gitignored after copy)
-├── CONTRIBUTING.md              # how to add skills, agents, hooks, rules
-├── settings.json                # Claude Code hooks config (__HOME__ placeholders)
-├── settings.local.json.example  # permissions allowlist template
+├── CLAUDE.md                     # project CLAUDE.md template (copy to your project)
+├── CLAUDE.local.md.example       # personal overrides template (gitignored after copy)
+├── settings.json                 # hooks config (__HOME__ substituted at install)
+├── settings.local.json.example   # personal permissions allowlist template
 │
-├── agents/                      # 5 sub-agents → ~/.claude/agents/
-├── hooks/                       # 10 lifecycle hooks → ~/.claude/hooks/
-├── rules/                       # 6 rules → ~/.claude/rules/
-├── skills/                      # 22 skills → ~/.agents/skills/
-│   ├── team-bootstrap/          # installer skill
-│   └── project-wiki/            # LLM Wiki generator
+├── agents/                       # 5 sub-agents
+├── hooks/                        # 11 lifecycle hooks
+│   └── tests/                    # fixtures + run-all.sh (CI: hook-tests.yml)
+├── plugins/                      # self-contained plugin bundles for marketplace
+├── rules/                        # 6 always-on / path-scoped rules
+├── skills/                       # 25 slash-command skills
+│   ├── team-bootstrap/           # global installer
+│   └── setupdotclaude/           # per-project .claude/ bootstrapper
 │
-├── codex/                       # Codex-specific (config.toml, PLUGINS.md)
-├── scripts/                     # repo maintenance scripts
-│   ├── check-deps.sh            # preflight dependency check
-│   └── sync-dotclaude.sh        # bundle agents/skills into plugins/
-└── docs/                        # hooks-reference, codex-plugins, troubleshooting
+├── codex/                        # Codex MCP config + plugin checklist
+├── docs/                         # hooks-reference, troubleshooting
+└── scripts/
+    ├── check-deps.sh             # preflight dependency check
+    └── sync-plugins.sh           # regenerate plugins/ from agents/ + skills/
 ```
 
-## What gets installed where
-
-| Repo path | Installed as | Strategy |
-|-----------|--------------|----------|
-| `skills/*` | `~/.agents/skills/<name>` | symlink (git pull propagates instantly) |
-| `agents/*.md` | `~/.claude/agents/<name>.md` | symlink |
-| `claude/hooks/*.sh` | `~/.claude/hooks/<name>.sh` | symlink |
-| `rules/*.md` | `~/.claude/rules/<name>.md` | copy (rules are static) |
-| `claude/settings.json` | `~/.claude/settings.json` | `jq` deep-merge; teammate values win on conflict |
-| `claude/settings.local.example.json` | `~/.claude/settings.local.json` | copy only if missing |
-| `codex/config.toml` | `~/.codex/config.toml` | `tomlkit` deep-merge; preserves user `[projects.*]` |
-| Codex plugins | UI toggles | **manual** — see `codex/PLUGINS.md` |
-
-## Re-running
-
-`/team-bootstrap` is idempotent. After `git pull` brings new skills/hooks/settings, just run it again — it diffs and only writes what changed.
+---
 
 ## See also
 
-- [ONBOARDING.md](ONBOARDING.md) — full walkthrough for new teammates.
-- [CONTRIBUTING.md](CONTRIBUTING.md) — how to add your own skills, agents, hooks, and rules.
-- [docs/hooks-reference.md](docs/hooks-reference.md) — what each of the 10 hooks does and how to opt out.
-- [docs/codex-plugins.md](docs/codex-plugins.md) — plugin-by-plugin setup with links.
-- [docs/troubleshooting.md](docs/troubleshooting.md) — common install failures.
+- [ONBOARDING.md](ONBOARDING.md) — full walkthrough for new teammates
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to add skills, agents, hooks, and rules
+- [docs/hooks-reference.md](docs/hooks-reference.md) — what each hook does and how to opt out
+- [docs/troubleshooting.md](docs/troubleshooting.md) — common install failures and fixes
