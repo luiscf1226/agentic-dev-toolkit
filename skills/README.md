@@ -52,6 +52,31 @@ Safe refactoring with tests as a safety net. Writes tests first if none exist, m
 
 Writes comprehensive tests covering every code path: happy path, edge cases, nulls, type boundaries, error paths, concurrency, state transitions. Covers API endpoints, UI components, database operations, and async. Verifies tests actually catch bugs by breaking the code.
 
+### /improve-ui-ux [page, component, or route]
+**Trigger**: Manual only
+
+Audit and improve UI/UX with modern patterns, before/after examples, and responsiveness fixes. Prioritizes accessibility and mobile layouts before polish.
+
+### /security-audit [api | db | auth | full]
+**Trigger**: Manual only
+
+Adversarial security audit: APIs, database access, JWT/roles, and try-to-break attack scenarios. Produces a severity-ranked report. Distinct from `/security-review` (coding-time checklist).
+
+### /create-test-plan-demo [feature or flow]
+**Trigger**: Manual only
+
+Writes a step-by-step demo/QA test plan as Markdown (prerequisites, happy path, edge/negative cases, sign-off).
+
+### /create-video [flow name or path]
+**Trigger**: Manual only
+
+Records a Playwright demo video for a product flow. Scaffolds a demo spec with `video: 'on'` and documents how to re-record.
+
+### /add-logger-watchdog [logger | watchdog | full]
+**Trigger**: Manual only
+
+Adds structured logging (`info`, `security`, `error`, `warning`) and a superadmin-only watchdog to review actions and security events.
+
 ### /context-budget [--api]
 **Trigger**: Manual only
 

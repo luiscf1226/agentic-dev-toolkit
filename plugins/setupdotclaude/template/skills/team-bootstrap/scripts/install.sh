@@ -42,7 +42,7 @@ fi
 
 backup() { bash "$SCRIPT_DIR/backup.sh" "$1"; }
 
-# ---------- 1. Symlink 16 skills ----------
+# ---------- 1. Symlink skills ----------
 echo "==> Skills"
 for skill_dir in "$REPO_ROOT/skills"/*/; do
   name="$(basename "$skill_dir")"
