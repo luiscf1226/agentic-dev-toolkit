@@ -57,7 +57,7 @@ Installed to `~/.agents/skills/`. Invoke with `/skill-name` in any Claude Code s
 | `/improve-ui-ux` | Audit and improve UI/UX with modern patterns, examples, and responsiveness |
 | `/security-audit` | Adversarial audit of APIs, DB, JWT/roles; try-to-break attack scenarios |
 | `/create-test-plan-demo` | Step-by-step demo test plan as Markdown |
-| `/create-video` | Record a Playwright demo video of a product flow |
+| `/create-video` | Record a Playwright demo video with fake cursor + click ripple |
 | `/add-logger-watchdog` | Structured logger (info/security/error/warning) + superadmin watchdog |
 | `/ai-image-generation` | 50+ AI image models (FLUX, Gemini, Grok) |
 | `/audit-website` | SEO/security/perf audit via squirrelscan (230+ rules) |

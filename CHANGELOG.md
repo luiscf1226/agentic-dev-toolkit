@@ -9,7 +9,7 @@ Track config drift over time. Bump the date when you push changes that teammates
 - **`/improve-ui-ux`** — audit and improve UI/UX with modern patterns, concrete examples, and responsiveness fixes.
 - **`/security-audit`** — adversarial audit of APIs, database access, JWT/roles, plus try-to-break scenarios (distinct from `/security-review`).
 - **`/create-test-plan-demo`** — write a step-by-step demo/QA test plan as Markdown under `docs/test-plans/`.
-- **`/create-video`** — record a Playwright demo video; includes `scripts/scaffold-demo.sh`.
+- **`/create-video`** — record a Playwright demo video with a visible fake cursor + click ripple/highlight (`scripts/demo-cursor.ts`, `scripts/scaffold-demo.sh`). Demo specs must use `demoClick` / `demoFill` instead of bare `.click()`.
 - **`/add-logger-watchdog`** — structured logger (`info` / `security` / `error` / `warning`) plus superadmin watchdog; includes `scripts/scaffold-logger-shape.sh`.
 
 ### Added — v0.2 (skills, agents, rules, CONTRIBUTING)

@@ -70,7 +70,7 @@ Writes a step-by-step demo/QA test plan as Markdown (prerequisites, happy path, 
 ### /create-video [flow name or path]
 **Trigger**: Manual only
 
-Records a Playwright demo video for a product flow. Scaffolds a demo spec with `video: 'on'` and documents how to re-record.
+Records a Playwright demo video for a product flow. Injects a visible fake cursor and click ripple/highlight before each interaction (`demoClick` / `demoFill`). Scaffolds a demo spec and documents how to re-record.
 
 ### /add-logger-watchdog [logger | watchdog | full]
 **Trigger**: Manual only
