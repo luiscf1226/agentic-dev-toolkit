@@ -4,6 +4,14 @@ Track config drift over time. Bump the date when you push changes that teammates
 
 ## [Unreleased]
 
+### Added — 5 team skills (UI, security, demos, logging)
+
+- **`/improve-ui-ux`** — audit and improve UI/UX with modern patterns, concrete examples, and responsiveness fixes.
+- **`/security-audit`** — adversarial audit of APIs, database access, JWT/roles, plus try-to-break scenarios (distinct from `/security-review`).
+- **`/create-test-plan-demo`** — write a step-by-step demo/QA test plan as Markdown under `docs/test-plans/`.
+- **`/create-video`** — record a Playwright demo video with a visible fake cursor + click ripple/highlight (`scripts/demo-cursor.ts`, `scripts/scaffold-demo.sh`). Demo specs must use `demoClick` / `demoFill` instead of bare `.click()`.
+- **`/add-logger-watchdog`** — structured logger (`info` / `security` / `error` / `warning`) plus superadmin watchdog; includes `scripts/scaffold-logger-shape.sh`.
+
 ### Added — v0.2 (skills, agents, rules, CONTRIBUTING)
 
 - **6 new skills**: `debug-fix` (--fast hotfix mode), `explain` (verbose diagram mode), `pr-review` (parallel specialist agents), `refactor` (test-gated, step-by-step), `tdd` (red/green/refactor loop), `test-writer` (all code paths).

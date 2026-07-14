@@ -36,7 +36,7 @@ The `/team-bootstrap` skill will:
 
 ## What's inside
 
-### Skills (25)
+### Skills (31)
 
 Installed to `~/.agents/skills/`. Invoke with `/skill-name` in any Claude Code session.
 
@@ -53,6 +53,12 @@ Installed to `~/.agents/skills/`. Invoke with `/skill-name` in any Claude Code s
 | `/tdd` | Red → Green → Refactor loop; strict test-first |
 | `/test-writer` | Write comprehensive tests for changed code; maps all code paths |
 | `/project-wiki` | Generates an 11-page `wiki/` knowledge base for any project |
+| `/wiki-manager` | Maintain and evolve an existing project wiki (inventory, lint, compile) |
+| `/improve-ui-ux` | Audit and improve UI/UX with modern patterns, examples, and responsiveness |
+| `/security-audit` | Adversarial audit of APIs, DB, JWT/roles; try-to-break attack scenarios |
+| `/create-test-plan-demo` | Step-by-step demo test plan as Markdown |
+| `/create-video` | Record a Playwright demo video with fake cursor + click ripple |
+| `/add-logger-watchdog` | Structured logger (info/security/error/warning) + superadmin watchdog |
 | `/ai-image-generation` | 50+ AI image models (FLUX, Gemini, Grok) |
 | `/audit-website` | SEO/security/perf audit via squirrelscan (230+ rules) |
 | `/firecrawl` | Web search, scrape, and interact |
@@ -141,7 +147,7 @@ agentic-dev-toolkit/
 │   └── tests/                    # fixtures + run-all.sh (CI: hook-tests.yml)
 ├── plugins/                      # self-contained plugin bundles for marketplace
 ├── rules/                        # 6 always-on / path-scoped rules
-├── skills/                       # 25 slash-command skills
+├── skills/                       # 31 slash-command skills
 │   ├── team-bootstrap/           # global installer
 │   └── setupdotclaude/           # per-project .claude/ bootstrapper
 │

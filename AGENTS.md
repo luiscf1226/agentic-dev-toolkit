@@ -7,7 +7,7 @@ Top-level guidance for any agent (Claude Code, Codex, OpenCode) working inside t
 A shareable bundle of Claude Code + Codex configuration for a team. It contains:
 - `claude/` — settings + hooks that get merged/symlinked into `~/.claude/`.
 - `codex/` — settings that get merged into `~/.codex/`.
-- `skills/` — 16 skills (14 carried-over + 2 team-authored). All symlinked into `~/.agents/skills/`.
+- `skills/` — slash-command skills (symlinked into `~/.agents/skills/` by `/team-bootstrap`).
 - `docs/` — extended reference.
 
 ## Rules for agents editing this repo

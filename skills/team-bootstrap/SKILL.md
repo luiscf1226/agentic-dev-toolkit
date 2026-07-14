@@ -1,6 +1,6 @@
 ---
 name: team-bootstrap
-description: Install the team's Claude Code + Codex configuration into the current user's ~/.claude/ and ~/.codex/. Use this skill when a teammate has just cloned the claude-team-toolkit repo and needs the shared hooks, skills, and settings applied to their machine. Symlinks 16 skills + 8 hooks, jq-merges settings.json, tomlkit-merges Codex config.toml, prints a manual checklist for the 11 Codex plugins that must be enabled in the UI. Idempotent — safe to re-run after upstream updates. Triggers on phrases like "set up the team toolkit", "install team skills", "bootstrap claude code", "run team bootstrap", or "/team-bootstrap".
+description: Install the team's Claude Code + Codex configuration into the current user's ~/.claude/ and ~/.codex/. Use this skill when a teammate has just cloned the claude-team-toolkit repo and needs the shared hooks, skills, and settings applied to their machine. Symlinks all skills + hooks, jq-merges settings.json, tomlkit-merges Codex config.toml, prints a manual checklist for the Codex plugins that must be enabled in the UI. Idempotent — safe to re-run after upstream updates. Triggers on phrases like "set up the team toolkit", "install team skills", "bootstrap claude code", "run team bootstrap", or "/team-bootstrap".
 ---
 
 # /team-bootstrap

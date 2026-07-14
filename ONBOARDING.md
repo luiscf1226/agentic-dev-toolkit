@@ -55,8 +55,8 @@ The skill will:
 
 1. Inventory your current `~/.claude/` and `~/.codex/`, print a plan table.
 2. Ask you to confirm before writing.
-3. Symlink 16 skills to `~/.agents/skills/`.
-4. Symlink 8 hooks to `~/.claude/hooks/`.
+3. Symlink all skills under `skills/` to `~/.agents/skills/`.
+4. Symlink hooks under `hooks/` to `~/.claude/hooks/`.
 5. Deep-merge `claude/settings.json` into your `~/.claude/settings.json`. Your existing values win on conflict; a backup lands at `~/.claude/settings.json.bak.<timestamp>`.
 6. Copy `claude/settings.local.example.json` → `~/.claude/settings.local.json` (only if missing).
 7. Deep-merge `codex/config.toml` into `~/.codex/config.toml` (your `[projects.*]` entries preserved).
@@ -90,7 +90,7 @@ Token at <https://github.com/settings/tokens> (repo + read:org scopes are enough
 > /find-skills
 ```
 
-You should see all 16 skills listed, including `team-bootstrap` and `project-wiki`.
+You should see the toolkit skills listed, including `team-bootstrap`, `project-wiki`, and the newer team skills (`improve-ui-ux`, `security-audit`, `create-test-plan-demo`, `create-video`, `add-logger-watchdog`).
 
 Trigger a hook to confirm it's wired:
 
