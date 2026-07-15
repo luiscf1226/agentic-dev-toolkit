@@ -40,6 +40,8 @@ The `/team-bootstrap` skill will:
 
 Installed to `~/.agents/skills/`. Invoke with `/skill-name` in any Claude Code session.
 
+#### Team-authored (17)
+
 | Skill | What it does |
 |-------|-------------|
 | `/team-bootstrap` | Installs this toolkit globally — symlinks, merges settings, verifies |
@@ -53,26 +55,77 @@ Installed to `~/.agents/skills/`. Invoke with `/skill-name` in any Claude Code s
 | `/tdd` | Red → Green → Refactor loop; strict test-first |
 | `/test-writer` | Write comprehensive tests for changed code; maps all code paths |
 | `/project-wiki` | Generates an 11-page `wiki/` knowledge base for any project |
-| `/wiki-manager` | Maintain and evolve an existing project wiki (inventory, lint, compile) |
+| `/wiki-manager` | Maintain and evolve an existing wiki — ingest, compile, lint, audit, inventory |
 | `/improve-ui-ux` | Audit and improve UI/UX with modern patterns, examples, and responsiveness |
 | `/security-audit` | Adversarial audit of APIs, DB, JWT/roles; try-to-break attack scenarios |
-| `/create-test-plan-demo` | Step-by-step demo test plan as Markdown |
+| `/create-test-plan-demo` | Step-by-step demo/QA test plan as Markdown |
 | `/create-video` | Record a Playwright demo video with fake cursor + click ripple |
 | `/add-logger-watchdog` | Structured logger (info/security/error/warning) + superadmin watchdog |
+
+#### Community / imported (14)
+
+| Skill | What it does |
+|-------|-------------|
 | `/ai-image-generation` | 50+ AI image models (FLUX, Gemini, Grok) |
 | `/audit-website` | SEO/security/perf audit via squirrelscan (230+ rules) |
+| `/caveman` | Ultra-compressed communication mode |
+| `/find-skills` | Skill discovery and installation helper |
 | `/firecrawl` | Web search, scrape, and interact |
 | `/frontend-design` | Production-grade UI code, polished aesthetics |
 | `/github-actions-docs` | GitHub Actions workflow guidance |
 | `/grill-me` | Stress-test a plan with relentless questions |
 | `/next-best-practices` | Next.js optimization patterns |
-| `/security-review` | Security checklist for auth, APIs, secrets |
+| `/security-review` | Security checklist for auth, APIs, secrets (coding-time) |
 | `/self-improving-agent` | Multi-memory agentic learning system |
 | `/supabase-postgres-best-practices` | Postgres query/schema optimization |
 | `/ui-ux-pro-max` | 50+ styles, 161 palettes, 99 UX guidelines |
 | `/vercel-react-best-practices` | React/Next.js performance patterns |
-| `/caveman` | Ultra-compressed communication mode |
-| `/find-skills` | Skill discovery and installation helper |
+
+### Claude Code plugins (26)
+
+Self-contained plugin bundles under `plugins/` for the Claude Code marketplace. Team-curated skills and agents are also synced here via `scripts/sync-plugins.sh`.
+
+#### Official Anthropic plugins (11)
+
+| Plugin | What it does |
+|--------|-------------|
+| `claude-md-management` | Audit, revise, and keep `CLAUDE.md` files current |
+| `code-review` | Multi-agent automated PR review with confidence scoring |
+| `code-simplifier` | Simplify and refine code while preserving behavior |
+| `context7` | Up-to-date library docs via Context7 MCP |
+| `frontend-design` | Official frontend design skill for UI/UX implementation |
+| `github` | GitHub MCP — issues, PRs, repos, code search |
+| `pr-review-toolkit` | Six specialized PR review agents (comments, tests, errors, types, quality, simplification) |
+| `security-guidance` | Pattern-based security warnings on edit + LLM diff review on stop |
+| `semgrep` | Scan agent-generated code for vulnerabilities |
+| `skill-creator` | Create, improve, and benchmark skills with evals |
+| `chrome-devtools-mcp` | Chrome DevTools MCP server bundle |
+
+#### Team-synced plugins (15)
+
+Mirrors of team skills and agents — regenerated from `skills/` and `agents/` by `scripts/sync-plugins.sh`.
+
+| Plugin | Type | What it does |
+|--------|------|-------------|
+| `team-bootstrap` | skill | Global toolkit installer |
+| `setupdotclaude` | skill | Per-project `.claude/` bootstrap + stack detection |
+| `ship` | skill | Commit → push → PR workflow |
+| `debug-fix` | skill | Bug fix with optional `--fast` hotfix mode |
+| `explain` | skill | Fast code/concept explanations |
+| `pr-review` | skill | Parallel specialist review → unified report |
+| `refactor` | skill | Test-gated refactoring |
+| `tdd` | skill | Strict red/green/refactor loop |
+| `test-writer` | skill | Comprehensive tests for changed code |
+| `context-budget` | skill | Per-turn token cost of `.claude/` config |
+| `code-reviewer` | agent | Correctness, logic, naming, complexity |
+| `security-reviewer` | agent | OWASP, injection, auth/authz |
+| `performance-reviewer` | agent | N+1s, memory leaks, bundle size |
+| `doc-reviewer` | agent | Docs accuracy vs. actual code |
+| `frontend-designer` | agent | Production UI, design tokens, accessibility |
+
+### Codex plugins (11)
+
+Codex plugins are account-bound and enabled manually in the Codex UI. See [codex/PLUGINS.md](codex/PLUGINS.md) for the full checklist (GitHub, Gmail, superpowers, build-web-apps, expo, documents, spreadsheets, presentations, computer-use, browser, chrome).
 
 ### Agents (5)
 
@@ -145,13 +198,24 @@ agentic-dev-toolkit/
 ├── agents/                       # 5 sub-agents
 ├── hooks/                        # 11 lifecycle hooks
 │   └── tests/                    # fixtures + run-all.sh (CI: hook-tests.yml)
-├── plugins/                      # self-contained plugin bundles for marketplace
+├── plugins/                      # 26 Claude Code plugin bundles (11 official + 15 team-synced)
+│   ├── code-review/              # Anthropic multi-agent PR review
+│   ├── pr-review-toolkit/        # Anthropic specialized review agents
+│   ├── skill-creator/            # Anthropic skill authoring + evals
+│   ├── team-bootstrap/           # team-synced global installer
+│   └── setupdotclaude/           # team-synced per-project bootstrapper + template/
 ├── rules/                        # 6 always-on / path-scoped rules
-├── skills/                       # 31 slash-command skills
+├── skills/                       # 31 slash-command skills (17 team + 14 community)
 │   ├── team-bootstrap/           # global installer
-│   └── setupdotclaude/           # per-project .claude/ bootstrapper
+│   ├── setupdotclaude/           # per-project .claude/ bootstrapper
+│   ├── wiki-manager/             # wiki ingest, compile, lint, audit
+│   ├── improve-ui-ux/            # UI/UX audit and modernization
+│   ├── security-audit/           # adversarial security review
+│   ├── create-test-plan-demo/    # demo/QA test plans
+│   ├── create-video/             # Playwright demo videos
+│   └── add-logger-watchdog/      # structured logging + watchdog
 │
-├── codex/                        # Codex MCP config + plugin checklist
+├── codex/                        # Codex MCP config + 11-plugin checklist
 ├── docs/                         # hooks-reference, troubleshooting
 └── scripts/
     ├── check-deps.sh             # preflight dependency check
@@ -163,6 +227,8 @@ agentic-dev-toolkit/
 ## See also
 
 - [ONBOARDING.md](ONBOARDING.md) — full walkthrough for new teammates
+- [CHANGELOG.md](CHANGELOG.md) — what changed since your last `git pull` / `/team-bootstrap`
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to add skills, agents, hooks, and rules
+- [codex/PLUGINS.md](codex/PLUGINS.md) — Codex plugin enable checklist
 - [docs/hooks-reference.md](docs/hooks-reference.md) — what each hook does and how to opt out
 - [docs/troubleshooting.md](docs/troubleshooting.md) — common install failures and fixes
