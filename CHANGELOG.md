@@ -4,6 +4,14 @@ Track config drift over time. Bump the date when you push changes that teammates
 
 ## [Unreleased]
 
+### Added — wiki-manager skill
+
+- **`/wiki-manager`** — LLM-compiled knowledge base manager: ingest, compile, lint, audit, inventory, and maintain an existing `wiki/`.
+
+### Added — 11 official Claude Code plugins
+
+- Bundled Anthropic marketplace plugins under `plugins/`: `claude-md-management`, `code-review`, `code-simplifier`, `context7`, `frontend-design`, `github`, `pr-review-toolkit`, `security-guidance`, `semgrep`, `skill-creator`, `chrome-devtools-mcp`.
+
 ### Added — 5 team skills (UI, security, demos, logging)
 
 - **`/improve-ui-ux`** — audit and improve UI/UX with modern patterns, concrete examples, and responsiveness fixes.
